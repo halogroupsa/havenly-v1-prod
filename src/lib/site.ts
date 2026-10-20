@@ -37,69 +37,17 @@ export const socials = [
   },
 ].filter((s) => s.href);
 
-/**
- * The live site's origin. This is the one switch that turns indexing on.
- *
- * The site is a static export, so there is no runtime that can decide whether
- * a response should be indexable — it has to be settled when the bundle is
- * built. Rather than let a human remember to strip the noindex on the right
- * deploy, the build derives it: a bundle is only indexable if it was built
- * knowing it would be served from the production origin, which is what
- * NEXT_PUBLIC_SITE_URL states. Staging leaves that unset and stays hidden,
- * with no separate flag to get out of step with it.
- *
- * `www.` is accepted because a host may serve or redirect either form, and a
- * bundle built for one is the same bundle. http:// is not: an origin that is
- * not fully HTTPS is not the live site.
- */
+/** The production domain is fixed for indexing until environment-based
+ * staging configuration is needed again. Keep scripts/robots.mjs in sync. */
 export const PRODUCTION_ORIGIN = "https://havenly.ae";
-
-const PRODUCTION_HOSTS = ["havenly.ae", "www.havenly.ae"];
-
-/**
- * Parse NEXT_PUBLIC_SITE_URL once, and reject anything that is not a full
- * origin.
- *
- * `havenly.ae` with no scheme is the obvious thing to type here and is not a
- * URL. Left to itself, it reaches `new URL()` in the metadata block of
- * layout.tsx and fails the build with a bare ERR_INVALID_URL pointing at a
- * line that does not explain itself. Failing here instead says what was wrong
- * and what to write. Quietly ignoring it would be worse than either: the
- * production build would go out hidden from search with nothing to show why.
- */
-function parseSiteUrl(value: string) {
-  const raw = value.trim();
-  if (!raw) return null;
-  try {
-    return new URL(raw);
-  } catch {
-    throw new Error(
-      `NEXT_PUBLIC_SITE_URL must be a full origin including the scheme — ` +
-        `"${raw}" is not. Use ${PRODUCTION_ORIGIN} for the live site, or ` +
-        `leave it unset for staging.`,
-    );
-  }
-}
-
-const siteUrl = parseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || "");
-
-/**
- * Whether this build may appear in search results. Read by the `robots` block
- * in src/app/layout.tsx and, for the response header and robots.txt, by
- * scripts/robots.mjs after the export is written. All three have to agree,
- * so all three read this same condition.
- */
-export const indexable =
-  siteUrl !== null &&
-  siteUrl.protocol === "https:" &&
-  PRODUCTION_HOSTS.includes(siteUrl.hostname.toLowerCase());
+export const indexable = true;
 
 export const site = {
   name: "Havenly",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || CONTACT_EMAIL,
   /* The origin only — a trailing slash or a stray path would otherwise reach
      metadataBase and be prefixed onto every absolute URL the pages emit. */
-  url: siteUrl ? siteUrl.origin : "",
+  url: PRODUCTION_ORIGIN,
   /**
    * WhatsApp is the studio's primary contact method. Override with
    * NEXT_PUBLIC_WHATSAPP in international format without spaces or a leading

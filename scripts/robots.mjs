@@ -2,10 +2,7 @@
  * Settles whether the exported site may be indexed, and makes all three
  * controls say the same thing.
  *
- * A static export has no runtime, so "is this the live site?" has to be
- * answered when the bundle is built. The answer is NEXT_PUBLIC_SITE_URL: a
- * build that was told it is serving https://havenly.ae is production, and
- * anything else — staging, a preview, a local build with no .env — is not.
+ * The production domain is hardcoded to match src/lib/site.ts.
  *
  * Four things have to agree, or the site is either invisible in production or
  * visible in staging:
@@ -31,40 +28,6 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from "no
 import { join, relative, sep } from "node:path";
 
 const OUT = "out";
-const PRODUCTION_HOSTS = ["havenly.ae", "www.havenly.ae"];
-
-/* Next reads .env.local and .env itself; a bare node process does not, so this
-   script would otherwise judge the build by a different environment than the
-   one the bundle was compiled with. Same precedence Next uses: a variable
-   already set in the shell wins over any file. */
-function loadEnvFiles() {
-  for (const file of [".env.local", ".env.production", ".env"]) {
-    if (!existsSync(file)) continue;
-    for (const line of readFileSync(file, "utf8").split("\n")) {
-      const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/i);
-      if (!match) continue;
-      const [, key, rawValue] = match;
-      if (key in process.env) continue;
-      process.env[key] = rawValue.replace(/^(['"])(.*)\1$/, "$2");
-    }
-  }
-}
-
-/* Must match isProductionOrigin() in src/lib/site.ts. The agreement check
-   below is what catches it if these two ever drift apart. */
-function isProductionOrigin(value) {
-  if (!value) return false;
-  try {
-    const parsed = new URL(value);
-    return (
-      parsed.protocol === "https:" &&
-      PRODUCTION_HOSTS.includes(parsed.hostname.toLowerCase())
-    );
-  } catch {
-    return false;
-  }
-}
-
 function fail(message) {
   console.error(`\nrobots: ${message}\n`);
   process.exit(1);
@@ -76,10 +39,9 @@ function read(name) {
   return { path, text: readFileSync(path, "utf8") };
 }
 
-loadEnvFiles();
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
-const indexable = isProductionOrigin(siteUrl);
+// Keep these values in sync with src/lib/site.ts.
+const siteUrl = "https://havenly.ae";
+const indexable = true;
 
 /* What Next baked into the markup, read back rather than assumed. */
 const home = read("index.html");
@@ -91,10 +53,10 @@ const htmlSaysHidden = /noindex/i.test(robotsMeta?.[1] ?? "");
 if (indexable === htmlSaysHidden) {
   fail(
     `the pages and this script disagree.\n` +
-      `  NEXT_PUBLIC_SITE_URL = ${siteUrl || "(unset)"} -> ${indexable ? "indexable" : "hidden"}\n` +
+      `  Production origin = ${siteUrl} -> ${indexable ? "indexable" : "hidden"}\n` +
       `  <meta name="robots">  = ${robotsMeta?.[1] ?? "(absent)"} -> ${htmlSaysHidden ? "hidden" : "indexable"}\n` +
-      `Both read NEXT_PUBLIC_SITE_URL, so this usually means a stale out/ from\n` +
-      `an earlier build, or that isProductionOrigin() in src/lib/site.ts and the\n` +
+      `This usually means a stale out/ from\n` +
+      `an earlier build, or that the indexing settings in src/lib/site.ts and the\n` +
       `copy in this script have drifted apart. Nothing was changed.`,
   );
 }
@@ -221,5 +183,5 @@ if (indexable) {
 console.log(
   indexable
     ? `robots: indexable — built for ${siteUrl}. noindex header removed, robots.txt points at sitemap.xml.`
-    : `robots: hidden — NEXT_PUBLIC_SITE_URL is ${siteUrl || "unset"}, not ${PRODUCTION_HOSTS[0]}. noindex header and meta are in place.`,
+    : `robots: hidden — NEXT_PUBLIC_SITE_URL is ${siteUrl || "unset"}, not havenly.ae. noindex header and meta are in place.`,
 );
