@@ -38,7 +38,8 @@ export const socials = [
 ].filter((s) => s.href);
 
 /** The production domain is fixed for indexing until environment-based
- * staging configuration is needed again. Keep scripts/robots.mjs in sync. */
+ * staging configuration is needed again. Keep scripts/robots.mjs,
+ * public/_headers and public/robots.txt in sync. */
 export const PRODUCTION_ORIGIN = "https://havenly.ae";
 export const indexable = true;
 

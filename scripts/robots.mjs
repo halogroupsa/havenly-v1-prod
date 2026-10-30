@@ -169,9 +169,8 @@ if (indexable) {
     robotsTxt,
     `# ${origin} — production.\n` +
       `#\n` +
-      `# Written by scripts/robots.mjs at build time; edit that script, not this\n` +
-      `# file. The staging form lives in public/robots.txt and explains why a\n` +
-      `# hidden site must not use "Disallow: /" either.\n` +
+      `# Source: public/robots.txt. scripts/robots.mjs rewrites it at build time\n` +
+      `# with the same rules; keep the two in step. See "Indexing" in README.md.\n` +
       `\n` +
       `User-agent: *\n` +
       `Allow: /\n` +
