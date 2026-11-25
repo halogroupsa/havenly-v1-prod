@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog-posts";
+import { archivePages, archivePath } from "@/lib/archive-pagination";
 import { concepts, indexable, site } from "@/lib/site";
 import { serviceHref, services } from "@/lib/services";
 import { ORGANIZING_HREF, roomHref, rooms } from "@/lib/organizing";
@@ -17,11 +19,8 @@ import { ORGANIZING_HREF, roomHref, rooms } from "@/lib/organizing";
  * `trailingSlash: true`, so /about is a redirect and /about/ is the page. A
  * sitemap should list the URL that answers with 200, not the one that bounces.
  *
- * No `lastModified`. The only date available at build time is the build
- * itself, and stamping that on every entry claims the whole site changed on
- * every deploy — a crawler that checks a few and finds them unchanged learns
- * to disregard the field. Better to omit it than to fill it with something
- * untrue. Populate it from real per-page publication dates if they ever exist.
+ * Blog entries use their recorded publication date. Other pages omit
+ * lastModified until they have a reliable page-specific revision date.
  * `changeFrequency` and `priority` are left out for the same reason: Google
  * ignores both.
  */
@@ -47,8 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about/",
     "/contact/",
     "/questions/",
+    archivePath(),
+    ...archivePages(blogPosts.length).map(archivePath),
     "/privacy/",
   ];
 
-  return paths.map((path) => ({ url: new URL(path, site.url).href }));
+  return [
+    ...paths.map((path) => ({ url: new URL(path, site.url).href })),
+    ...blogPosts.map(({ slug, publishedAt }) => ({ url: new URL(`/blog/${slug}/`, site.url).href, lastModified: publishedAt })),
+  ];
 }

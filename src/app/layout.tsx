@@ -186,6 +186,7 @@ export default function RootLayout({
                 <a href="/about/">About us</a>
                 <a href="/spaces/">Our spaces</a>
                 <a href="/questions/">Questions</a>
+                <a href="/blog/">Blog</a>
                 <a href="/privacy/">Privacy</a>
               </nav>
               <nav aria-label="Contact">

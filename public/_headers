@@ -9,11 +9,11 @@
 
 /*
   # >>> hidden-only
-  # INDEXING OVERRIDE: this checkout is production, and the deploy can run a bare
-  # `next build` that skips scripts/robots.mjs, so the noindex is commented out
-  # here rather than left for the script to delete. Uncomment on a hidden build
-  # (it also needs `indexable = false`). See "Indexing" in README.md.
-  # X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+  # Keep every URL out of search results. This header is the primary control:
+  # it covers HTML and non-HTML assets (images, fonts) alike, which a <meta>
+  # tag cannot. Removed automatically when NEXT_PUBLIC_SITE_URL names the
+  # production origin. See "Indexing" in README.md before changing.
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
   # <<< hidden-only
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff

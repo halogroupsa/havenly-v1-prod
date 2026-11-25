@@ -24,16 +24,6 @@ npm start
 
 ## Indexing
 
-**Current override.** This production checkout is hardcoded indexable, and
-`NEXT_PUBLIC_SITE_URL` no longer decides anything here: `indexable` is `true` in
-`src/lib/site.ts` and `scripts/robots.mjs`, the `X-Robots-Tag` line in
-`public/_headers` is commented out, and `public/robots.txt` is the production
-form. The source files carry this themselves because the deployed build has run
-a bare `next build`, which skips `scripts/robots.mjs`. A sync from staging
-overwrites all four files, so re-check them after one. The rest of this section
-describes the environment-based design, which applies again once that override
-is reverted.
-
 Whether the site may appear in search results is decided **at build time**, by
 `NEXT_PUBLIC_SITE_URL`:
 
