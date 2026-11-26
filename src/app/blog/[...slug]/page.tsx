@@ -54,7 +54,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         publisher: { "@id": businessId() },
       }} />}
       <PageHead
-        eyebrow="Apartment furnishing"
+        eyebrow={post.eyebrow}
         title={post.title}
         lead={<p>{post.description}</p>}
         image={post.image}
@@ -70,7 +70,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </section>
           ))}
-          <p>If you would like someone to shape the full order with you, Havenly’s <Link href={serviceHref("furnishing-styling")} className="text-link">furnishing and styling service</Link> covers the plan, sourcing, delivery and placement.</p>
+          <p>{post.closingCopy} <Link href={serviceHref(post.service)} className="text-link">{post.serviceLabel}</Link>{post.closingEnd}</p>
         </article>
       </div>
     </main>
