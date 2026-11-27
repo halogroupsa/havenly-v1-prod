@@ -70,7 +70,10 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </section>
           ))}
-          <p>{post.closingCopy} <Link href={serviceHref(post.service)} className="text-link">{post.serviceLabel}</Link>{post.closingEnd}</p>
+          <p>{post.closingCopy} <Link href={"servicePath" in post ? post.servicePath : serviceHref(post.service)} className="text-link">{post.serviceLabel}</Link>{post.closingEnd}</p>
+          {"relatedLink" in post && (
+            <p>{post.relatedLink.intro} <a href={post.relatedLink.href} className="text-link">{post.relatedLink.label}</a>.</p>
+          )}
         </article>
       </div>
     </main>

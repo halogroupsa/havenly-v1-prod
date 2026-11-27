@@ -1,5 +1,51 @@
 export const blogPosts = [
   {
+    slug: "organising-a-kitchen-after-renovation-dubai",
+    title: "Organising a kitchen after moving into a newly renovated home",
+    description: "Unpack a newly renovated Dubai kitchen by setting up prep, cooking and storage zones, then adjust the layout after using it for a week.",
+    publishedAt: "2026-11-28",
+    image: "/images/org-kitchen-style-drawers.webp",
+    imageAlt: "Open kitchen drawers with saucepans, lids and internal organisers",
+    eyebrow: "Kitchen organising",
+    servicePath: "/interior-organizing/kitchen/",
+    serviceLabel: "Havenly’s kitchen organising service",
+    closingCopy: "Send photos of the open cabinets and tell us what makes cooking awkward. We can map the zones with you through",
+    closingEnd: ".",
+    relatedLink: {
+      intro: "If a drawer keeps catching or its fittings cannot take the items it needs to hold, ask the workshop that fitted it or discuss changes with",
+      href: "https://joinery.ae/services/kitchens",
+      label: "Joinery’s kitchen cabinetry team"
+    },
+    sections: [
+      {
+        heading: "Unpack for the meals you make first",
+        paragraphs: [
+          "Organise a newly renovated kitchen around the jobs you do every day. Put prep tools near a clear worktop, cooking utensils near the hob and everyday plates where they are easy to unload. Leave one place for boxes you can open gradually."
+        ]
+      },
+      {
+        heading: "Draw four zones on a photo of the kitchen",
+        paragraphs: [
+          "For prep, mark the board, knife and mixing-bowl drawer near a clear worktop. For cooking, put the pans, lids and utensils you use most within reach. In the storage zone, group pantry staples and spare stock where you can see what you have before shopping.",
+          "Mark an unpacking spot close to the entrance to the kitchen. Keep one clear counter for bags and a shelf for undecided items. A free landing spot is particularly useful if one person is unloading shopping while another is cooking."
+        ]
+      },
+      {
+        heading: "Let one week of real use set the drawer layout",
+        paragraphs: [
+          "Notice what travels across the room every day. If tea mugs are always carried past the kettle, try moving them closer. If the lid drawer jams, lift out the tallest lids and see how you use the remaining space before buying another divider.",
+          "Measure the usable depth and height with the drawer shut before you order inserts. Check the runner and handle positions. A unit that looks wide on the drawing may have less room inside."
+        ]
+      },
+      {
+        heading: "Give the leftovers a decision date",
+        paragraphs: [
+          "At the end of the week, open the last box and decide which pieces deserve a permanent place. Store occasional serving dishes together. Put the items you reach for every day where you can get them without moving something else first."
+        ]
+      }
+    ]
+  },
+  {
     slug: "home-office-in-a-rented-dubai-apartment",
     title: "How to make a home office fit in a rented Dubai apartment",
     description: "Plan a rental-friendly home office with a desk that fits, a comfortable spot for calls, and a way to put work away at the end of the day.",
