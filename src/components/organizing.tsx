@@ -6,6 +6,7 @@ import {
   Sourcing,
   type Feature,
 } from "@/components/bands";
+import type { ReactNode } from "react";
 import { CtaBand } from "@/components/blocks";
 import { Parallax } from "@/components/creative";
 import { Img } from "@/components/image";
@@ -206,10 +207,12 @@ export function Questions({
   faqs,
   image,
   imageAlt,
+  note,
 }: {
   faqs: Faq[];
   image: string;
   imageAlt: string;
+  note?: ReactNode;
 }) {
   return (
     <FaqPanel
@@ -219,6 +222,7 @@ export function Questions({
       faqs={faqs}
       image={image}
       imageAlt={imageAlt}
+      note={note}
     />
   );
 }

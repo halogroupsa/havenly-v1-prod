@@ -1,5 +1,40 @@
 export const blogPosts = [
   {
+    slug: "home-office-in-a-rented-dubai-apartment",
+    title: "How to make a home office fit in a rented Dubai apartment",
+    description: "Plan a rental-friendly home office with a desk that fits, a comfortable spot for calls, and a way to put work away at the end of the day.",
+    publishedAt: "2026-11-27",
+    image: "/images/consultation-table.webp",
+    imageAlt: "Apartment floor plan and material samples laid out on a table",
+    eyebrow: "Apartment design",
+    service: "design-consultation",
+    serviceLabel: "Havenly’s design consultation",
+    closingCopy: "Send your floor plan, existing furniture list and photographs from two angles for",
+    closingEnd: ".",
+    sections: [
+      {
+        heading: "Try the best spot before buying a desk",
+        paragraphs: [
+          "Start with two possible desk positions. Look for a socket nearby, a chair that can pull out cleanly and a clear route past the desk when someone is seated. Sit in each spot with your laptop during the hours you normally work. Notice the light on the screen and the noise on a call.",
+          "If the only free corner is beside a floor-to-ceiling window, try placing the screen at right angles to the glass. Then check it again in the afternoon. You may be able to keep the daylight and avoid the reflection with a different desk angle or a blind you already have."
+        ]
+      },
+      {
+        heading: "Give the chair and cables their own space",
+        paragraphs: [
+          "Use tape to mark the desk footprint, then add the distance your chair needs to move back. Try opening the nearest wardrobe or balcony door with the chair in place. In a narrow living room the chair can take up more circulation space than the desk.",
+          "Choose a freestanding desk or table if you need the setup to move with you. A cable tray that fits your table and a drawer or basket for the headset and charger make it easier to reclaim the room after work. Ask the landlord about fixed fittings before you plan any drilling."
+        ]
+      },
+      {
+        heading: "Decide what still needs to work after six",
+        paragraphs: [
+          "If a dining room doubles as the office, decide where the laptop, keyboard and notebook go before dinner. If a guest room does both jobs, measure around the bed with the desk chair pulled out. Buy for the routine you actually have, then choose a finish that sits comfortably with the furniture you are keeping."
+        ]
+      }
+    ]
+  },
+  {
     slug: "vacant-villa-home-staging-dubai",
     title: "When home staging makes sense before listing a vacant villa",
     description: "Decide whether your vacant Dubai villa needs home staging before listing. Pick the rooms that benefit and plan around photography and viewings.",
@@ -15,15 +50,17 @@ export const blogPosts = [
       {
         heading: "Look at the villa through the listing photos",
         paragraphs: [
-          "Ask your agent to take a few quick photographs from the positions they would use for the listing. Look through them on a phone. In an empty living room, the first frame may show a wall of glass and very little sense of where a sofa would go. A dining table and a few seats can make the size and purpose of that space easier to read.",
-          "Think about the viewings too. A buyer walking from the front door should be able to see the route to the garden and where a family could sit. Furniture takes up space, so make sure the room still feels comfortable to walk through."
+          "Consider staging a vacant Dubai villa when the listing photos leave buyers guessing about the size or purpose of the main rooms. Start with the rooms that cause that problem. If the floor plan is easy to read from the photos, a clean and well-lit villa may already be ready to list.",
+          "Ask your agent to take a few test photos and look at them on a phone. A wide shot of an empty living room might show the garden beautifully and still leave you guessing where a sofa would fit. A few well-placed pieces can show the scale while keeping the route to the garden clear."
         ]
       },
       {
-        heading: "Start with the rooms that carry the listing",
+        heading: "Walk the entry, living room and primary bedroom with your agent",
         paragraphs: [
-          "For many villas the main living area, dining space and primary bedroom are a good starting point. Ask the agent which rooms will appear first and which ones viewers will want to understand at a glance. Add one awkward room if setting it up as a study or guest room makes its use clearer.",
-          "A clean room with an obvious purpose can stay empty. If the villa already shows comfortably as it stands, ask what cleaning, small repairs, photography and one or two staged rooms would each contribute before paying to furnish the whole property."
+          "Start at the entry. Stand where buyers will pause and take the first photo from that spot. Check that the route into the main room is clear and that the front door opens freely. A piece at the entry should earn its place by helping the space read.",
+          "In the main living room, agree where a sofa and chairs would sit without narrowing the way to the terrace or obscuring the view. Ask the agent which angle will lead the listing, then mark the furniture positions before choosing the pieces.",
+          "In the primary bedroom, use a bed that shows the scale of the room and leaves clear space around it. Check that wardrobe doors can open and decide which features the photographer should show. End the walkthrough with three notes per room: what to stage, what to repair or clean, and what to photograph.",
+          "A clean room with an obvious purpose can stay empty. If the villa already shows well, compare the cost of staging one or two rooms with the cost of furnishing the whole property."
         ]
       },
       {

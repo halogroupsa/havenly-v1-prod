@@ -234,6 +234,14 @@ export default function KitchenOrganizingPage() {
         faqs={faqs}
         image={img.orgHero}
         imageAlt="An organizing consultation in progress: a measured plan, container samples and a tape measure"
+        note={
+          <p className="concept-note">
+            Havenly plans storage inside your existing cabinets. If you need new fitted units, explore{" "}
+            <a className="text-link" href="https://joinery.ae/services/kitchens">
+              bespoke kitchen cabinetry from Joinery <Arrow />
+            </a>.
+          </p>
+        }
       />
 
       <RoomClose slug="kitchen" space="kitchen" message={waMessage} />
