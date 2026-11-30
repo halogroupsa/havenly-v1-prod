@@ -1,16 +1,16 @@
 /**
  * Google Tag Manager and the Google Ads tag.
  *
- * The studio's GTM container is baked in below, but it loads in PRODUCTION
- * BUILDS ONLY. There is no separate switch for that: it hangs off `indexable`
- * from src/lib/site.ts, which is true only when NEXT_PUBLIC_SITE_URL names the
- * live origin. So the production deploy can never forget the tag, and staging
- * and local builds never reach the reports — the same one condition that
- * decides whether a bundle may appear in search.
+ * The studio's GTM container is baked in below and loads ON HAVENLY.AE ONLY.
+ * Builds are production by default (see src/lib/site.ts), so the container is
+ * in every bundle that is not explicitly noindex, and the bootstrap checks
+ * `location.hostname` at run time before loading it: the same export served
+ * on staging, workers.dev or localhost never reaches the reports. That is the
+ * same rule public/_headers applies to indexing — the domain decides.
  *
- * To load GTM from a staging build anyway — GTM Preview, or a separate test
- * container — set NEXT_PUBLIC_GTM_ID. An explicit ID always wins, on any
- * build. Blanking GTM_CONTAINER_ID turns the baked tag off everywhere.
+ * To load GTM on a staging host anyway — GTM Preview, or a separate test
+ * container — set NEXT_PUBLIC_GTM_ID. An explicit ID always wins and is not
+ * host-locked. Blanking GTM_CONTAINER_ID turns the baked tag off everywhere.
  *
  * The Google Ads tag has no baked-in default and stays OFF until
  * NEXT_PUBLIC_GOOGLE_ADS_ID is set at build time. It is loaded directly with
@@ -23,7 +23,7 @@
  * or the browser will block it.
  */
 
-import { indexable } from "./site";
+import { PRODUCTION_HOST, indexable } from "./site";
 
 /**
  * Validate an ID before it is written into an inline <script>.
@@ -60,6 +60,9 @@ export const analytics = {
     /^GTM-[A-Z0-9]{4,12}$/,
     "GTM-XXXXXXX",
   ),
+  /* The only hostname the baked container may load on, checked in the browser.
+     Empty when NEXT_PUBLIC_GTM_ID was set explicitly, which loads anywhere. */
+  gtmHost: process.env.NEXT_PUBLIC_GTM_ID?.trim() ? "" : PRODUCTION_HOST,
   adsId: parseId(
     "NEXT_PUBLIC_GOOGLE_ADS_ID",
     process.env.NEXT_PUBLIC_GOOGLE_ADS_ID,

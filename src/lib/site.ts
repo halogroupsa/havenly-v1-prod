@@ -38,68 +38,78 @@ export const socials = [
 ].filter((s) => s.href);
 
 /**
- * The live site's origin. This is the one switch that turns indexing on.
+ * The live site's origin, and the one place indexing is decided.
  *
- * The site is a static export, so there is no runtime that can decide whether
- * a response should be indexable — it has to be settled when the bundle is
- * built. Rather than let a human remember to strip the noindex on the right
- * deploy, the build derives it: a bundle is only indexable if it was built
- * knowing it would be served from the production origin, which is what
- * NEXT_PUBLIC_SITE_URL states. Staging leaves that unset and stays hidden,
- * with no separate flag to get out of step with it.
+ * Indexing is settled by the DOMAIN a request arrives on, in two layers:
  *
- * `www.` is accepted because a host may serve or redirect either form, and a
- * bundle built for one is the same bundle. http:// is not: an origin that is
- * not fully HTTPS is not the live site.
+ *   1. public/_headers sends `X-Robots-Tag: noindex` on every host and detaches
+ *      it only for https://havenly.ae/*. A workers.dev URL, a preview or the
+ *      staging host stays out of search even when it serves a production build.
+ *   2. The bundle itself is production by default. NEXT_PUBLIC_SITE_URL falls
+ *      back to CANONICAL_URL, so a bare `next build` (which is what Cloudflare
+ *      Workers Builds may run) already emits the indexable robots meta, a
+ *      robots.txt with a Sitemap line and a full sitemap.xml — nothing after
+ *      `next build` has to run for the live site to be indexable.
+ *
+ * A staging or preview build sets NEXT_PUBLIC_SITE_URL to its own origin, or
+ * NEXT_PUBLIC_NOINDEX=true, to also bake noindex into the markup. Same model
+ * as Halo Shield (src/lib/deployment.ts there).
  */
-export const PRODUCTION_ORIGIN = "https://havenly.ae";
+export const CANONICAL_URL = "https://havenly.ae";
+export const PRODUCTION_HOST = new URL(CANONICAL_URL).hostname;
 
-const PRODUCTION_HOSTS = ["havenly.ae", "www.havenly.ae"];
-
-/**
- * Parse NEXT_PUBLIC_SITE_URL once, and reject anything that is not a full
- * origin.
- *
- * `havenly.ae` with no scheme is the obvious thing to type here and is not a
- * URL. Left to itself, it reaches `new URL()` in the metadata block of
- * layout.tsx and fails the build with a bare ERR_INVALID_URL pointing at a
- * line that does not explain itself. Failing here instead says what was wrong
- * and what to write. Quietly ignoring it would be worse than either: the
- * production build would go out hidden from search with nothing to show why.
- */
+/* NEXT_PUBLIC_* values are baked into the static export. Normalising to the
+   origin means https://havenly.ae/ behaves exactly like https://havenly.ae. A
+   value with no scheme ("havenly.ae") is not a URL and fails here, with a
+   message that says what to write, rather than deep inside layout.tsx. */
 function parseSiteUrl(value: string) {
-  const raw = value.trim();
-  if (!raw) return null;
+  let url: URL;
   try {
-    return new URL(raw);
+    url = new URL(value);
   } catch {
     throw new Error(
       `NEXT_PUBLIC_SITE_URL must be a full origin including the scheme — ` +
-        `"${raw}" is not. Use ${PRODUCTION_ORIGIN} for the live site, or ` +
-        `leave it unset for staging.`,
+        `"${value}" is not. Use ${CANONICAL_URL} for the live site, or the ` +
+        `staging host's own origin for staging.`,
     );
   }
+  if (
+    !["http:", "https:"].includes(url.protocol) ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash ||
+    url.username ||
+    url.password
+  ) {
+    throw new Error(
+      "NEXT_PUBLIC_SITE_URL must be an HTTP(S) origin without a path, query, or credentials.",
+    );
+  }
+  return url.origin;
 }
 
-const siteUrl = parseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || "");
+export const SITE_URL = parseSiteUrl(
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || CANONICAL_URL,
+);
 
 /**
- * Whether this build may appear in search results. Read by the `robots` block
- * in src/app/layout.tsx and, for the response header and robots.txt, by
- * scripts/robots.mjs after the export is written. All three have to agree,
- * so all three read this same condition.
+ * Whether this build's markup says "index". Read by the `robots` block in
+ * src/app/layout.tsx, src/app/robots.ts and src/app/sitemap.ts. The response
+ * header in public/_headers still keeps every host but havenly.ae hidden,
+ * whatever this says. NEXT_PUBLIC_NOINDEX=true (or the legacy
+ * NEXT_PUBLIC_ALLOW_INDEXING=false) keeps even a production-origin build
+ * noindex, for private review builds; neither can force indexing on.
  */
 export const indexable =
-  siteUrl !== null &&
-  siteUrl.protocol === "https:" &&
-  PRODUCTION_HOSTS.includes(siteUrl.hostname.toLowerCase());
+  SITE_URL === CANONICAL_URL &&
+  process.env.NEXT_PUBLIC_NOINDEX !== "true" &&
+  process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
 
 export const site = {
   name: "Havenly",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || CONTACT_EMAIL,
-  /* The origin only — a trailing slash or a stray path would otherwise reach
-     metadataBase and be prefixed onto every absolute URL the pages emit. */
-  url: siteUrl ? siteUrl.origin : "",
+  /* The origin only, never empty: production by default. */
+  url: SITE_URL,
   /**
    * WhatsApp is the studio's primary contact method. Override with
    * NEXT_PUBLIC_WHATSAPP in international format without spaces or a leading

@@ -16,7 +16,7 @@
  * Staging builds carry no og:image (there is no absolute origin to give it),
  * so this finds nothing and does nothing there.
  *
- * Run automatically by `npm run build`, before scripts/robots.mjs.
+ * Run automatically by `npm run build`, before scripts/verify-indexing.mjs.
  */
 import sharp from "sharp";
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";

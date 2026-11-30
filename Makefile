@@ -58,7 +58,7 @@ env: ## Create .env.local from .env.example if it does not exist
 	fi
 
 env-check:
-	@[ -f .env.local ] || echo "Note: no .env.local — contact email and canonical URL are unset (make env). The enquiry form falls back to a copyable brief."
+	@[ -f .env.local ] || echo "Note: no .env.local — using the built-in contact email and https://havenly.ae as the canonical URL (make env). The enquiry form falls back to a copyable brief."
 
 clean: ## Remove build output
 	rm -rf .next out .wrangler tsconfig.tsbuildinfo

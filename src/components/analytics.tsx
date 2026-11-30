@@ -17,7 +17,7 @@ import { CONSENT_DENIED_REGIONS, analytics, analyticsEnabled } from "@/lib/analy
  */
 export function GoogleTagsHead() {
   if (!analyticsEnabled) return null;
-  const { gtmId, adsId } = analytics;
+  const { gtmId, gtmHost, adsId } = analytics;
 
   const denied = {
     ad_storage: "denied",
@@ -40,7 +40,12 @@ export function GoogleTagsHead() {
     `gtag("consent","default",${JSON.stringify(granted)});`,
     /* Strip ad click identifiers from requests wherever ad_storage is denied. */
     'gtag("set","ads_data_redaction",true);',
+    /* The baked container is host-locked: the same export on staging or
+       localhost runs everything above but never loads GTM. */
     gtmId &&
+      (gtmHost
+        ? `if(location.hostname===${JSON.stringify(gtmHost)}&&location.protocol==="https:")`
+        : "") +
       `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});` +
         `var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";` +
         `j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);` +
@@ -63,9 +68,14 @@ export function GoogleTagsHead() {
   );
 }
 
-/** GTM's no-JavaScript fallback, placed first inside <body>. */
+/**
+ * GTM's no-JavaScript fallback, placed first inside <body>. A <noscript>
+ * iframe cannot check the hostname, so the host-locked baked container goes
+ * without it rather than track staging; only an explicit NEXT_PUBLIC_GTM_ID
+ * renders it.
+ */
 export function GoogleTagsNoscript() {
-  if (!analytics.gtmId) return null;
+  if (!analytics.gtmId || analytics.gtmHost) return null;
   return (
     <noscript>
       <iframe

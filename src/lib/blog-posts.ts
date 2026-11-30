@@ -1,5 +1,45 @@
 export const blogPosts = [
   {
+    slug: "wardrobe-zones-before-buying-organisers-dubai",
+    title: "How to set up wardrobe zones before buying organisers",
+    description: "Set up a Dubai wardrobe around your daily routine. Count what you wear, test shelf zones and measure usable space before buying boxes or dividers.",
+    publishedAt: "2026-11-30",
+    image: "/images/org-bedroom-style-open-rail.webp",
+    imageAlt: "Clothes arranged on an open wardrobe rail above a shelf for shoes",
+    eyebrow: "Bedroom organising",
+    servicePath: "/interior-organizing/bedroom/",
+    serviceLabel: "Havenly’s wardrobe and bedroom organising service",
+    closingCopy: "If you would like help testing the layout with what you already own, send a photo of the open wardrobe to",
+    closingEnd: ".",
+    relatedLink: {
+      intro: "If the daily clothes still have nowhere they can hang or the doors block access to drawers, talk through fitted options with",
+      href: "https://joinery.ae/services/wardrobes",
+      label: "Joinery’s bespoke wardrobe team"
+    },
+    sections: [
+      {
+        heading: "Count a normal week’s clothes first",
+        paragraphs: [
+          "Set up wardrobe zones by how often you reach for things. Start with a normal week of clothes and shoes. Put work outfits, everyday pieces and laundry returns together for a quick count. Separately group occasional clothes, bags and bulky pieces so you can see what needs easy access.",
+          "Empty one shelf or one section at a time. Keep a temporary space for pieces you are undecided about and move on. You can make the layout work before deciding the fate of every shirt."
+        ]
+      },
+      {
+        heading: "Test one shelf before shopping",
+        paragraphs: [
+          "Start with a shelf you can reach comfortably. Put two short stacks of tops across the front and a shallow tray beside them for the things that disappear when you get dressed. Tuck an occasional bag on the shelf above if it is easy to retrieve safely. Try the setup on a busy morning and again when putting away clean laundry.",
+          "If the stack falls over or the drawer above blocks your hand as you reach in, adjust the layout first. A reusable box or a piece of cardboard can stand in for a divider until you know its best size."
+        ]
+      },
+      {
+        heading: "Measure the space the organiser will actually use",
+        paragraphs: [
+          "Measure the clear width, depth and height with hinges and runners in place. On a sliding wardrobe, check which part of the shelf you can reach through the open door. Buy organisers for the pieces that still need boundaries after the test, and give each zone room to grow a little."
+        ]
+      }
+    ]
+  },
+  {
     slug: "organising-a-kitchen-after-renovation-dubai",
     title: "Organising a kitchen after moving into a newly renovated home",
     description: "Unpack a newly renovated Dubai kitchen by setting up prep, cooking and storage zones, then adjust the layout after using it for a week.",

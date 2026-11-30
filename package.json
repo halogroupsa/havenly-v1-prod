@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/og-images.mjs && node scripts/robots.mjs",
+    "build": "next build && node scripts/og-images.mjs && node scripts/verify-indexing.mjs",
     "typecheck": "tsc --noEmit",
     "assets:images": "node scripts/optimize-images.mjs",
     "start": "node scripts/serve.mjs",

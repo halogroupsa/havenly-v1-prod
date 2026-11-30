@@ -11,7 +11,7 @@ import { ORGANIZING_HREF, roomHref, rooms } from "@/lib/organizing";
  * Only the pages that do not come from a data file are listed by hand; the
  * service and concept pages are generated from the same arrays their routes
  * use in generateStaticParams, so adding a concept adds its URL here with no
- * second edit. scripts/robots.mjs then checks this list against the pages
+ * second edit. scripts/verify-indexing.mjs then checks this list against the pages
  * actually exported and fails the build if a page is missing from it, which is
  * what catches a new hand-written route that was not added below.
  *
@@ -31,8 +31,8 @@ import { ORGANIZING_HREF, roomHref, rooms } from "@/lib/organizing";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  /* A hidden build has no business advertising its URLs. Returning nothing
-     leaves an empty sitemap, which scripts/robots.mjs deletes from out/. */
+  /* A noindex build has no business advertising its URLs: it exports an
+     empty <urlset>, and robots.ts leaves the Sitemap line out. */
   if (!indexable) return [];
 
   const paths = [

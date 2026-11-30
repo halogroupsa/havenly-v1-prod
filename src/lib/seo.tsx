@@ -21,8 +21,8 @@ export function ogImage(src = "/images/villa.webp") {
  * Next merges `openGraph` shallowly, so a page that sets only a title would
  * otherwise share the layout's og:title, og:description and og:image with
  * every other page. Building the whole block here keeps each preview true to
- * its own page. Canonical and share URLs need an absolute origin, so a build
- * with no NEXT_PUBLIC_SITE_URL (staging, which is noindex anyway) omits them.
+ * its own page. Canonical and share URLs use site.url, which is
+ * https://havenly.ae unless NEXT_PUBLIC_SITE_URL names another origin.
  */
 export function pageMetadata({
   title,

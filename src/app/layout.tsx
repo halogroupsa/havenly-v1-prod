@@ -29,26 +29,29 @@ export const metadata: Metadata = {
   },
   description:
     "Home staging and interior styling studio in Al Quoz, Dubai. Staging, furniture packages and design consultation for Dubai villas, apartments and show homes.",
-  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
-  // Indexing is off unless this bundle was built for the production origin —
-  // see `indexable` in src/lib/site.ts. This <meta> backs up the X-Robots-Tag
-  // header in out/_headers, covering any host that strips response headers;
-  // scripts/robots.mjs keeps that header and robots.txt in step with it.
-  //
-  // An indexable build emits no robots meta at all rather than an explicit
-  // "index, follow". Absent means indexable to every crawler, and the positive
-  // form would land a second, contradictory robots tag on the pages Next
-  // already marks noindex itself — 404 and not-found.
-  ...(indexable
-    ? {}
-    : {
-        robots: {
-          index: false,
-          follow: false,
-          nocache: true,
-          googleBot: { index: false, follow: false, noimageindex: true },
+  metadataBase: new URL(site.url),
+  // See `indexable` in src/lib/site.ts. Production-origin builds say index;
+  // anything else says noindex. Either way the X-Robots-Tag in public/_headers
+  // keeps every host except havenly.ae hidden. not-found.tsx overrides this
+  // with noindex.
+  robots: indexable
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
         },
-      }),
+      }
+    : {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: { index: false, follow: false, noimageindex: true },
+      },
   // Fallback share card for any page that does not build its own with
   // pageMetadata() in src/lib/seo.tsx — in practice, only the 404.
   openGraph: {

@@ -3,18 +3,16 @@
 # not serve it. Local `npm start` (scripts/serve.mjs) ignores it.
 #
 # Edit this file, never out/_headers — the export overwrites that every build.
-# The block marked "hidden-only" below is what keeps a non-production build out
-# of search results; scripts/robots.mjs deletes it from out/_headers when the
-# build is for the live origin.
+#
+# Index only the canonical production host, including when staging, previews
+# or workers.dev serve the very same export. Every host gets the noindex
+# header; the https://havenly.ae/* rule below detaches it on the live domain
+# only. It covers HTML and non-HTML files (images, fonts) alike, which a
+# <meta> tag cannot. No build step edits this file. See "Indexing" in
+# README.md before changing.
 
 /*
-  # >>> hidden-only
-  # Keep every URL out of search results. This header is the primary control:
-  # it covers HTML and non-HTML assets (images, fonts) alike, which a <meta>
-  # tag cannot. Removed automatically when NEXT_PUBLIC_SITE_URL names the
-  # production origin. See "Indexing" in README.md before changing.
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
-  # <<< hidden-only
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -31,6 +29,10 @@
   # 'unsafe-inline' is required because a static export cannot emit
   # per-request nonces for Next's hydration, critical-CSS and GTM inline blocks.
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline' https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: https://*.googletagmanager.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://www.google.ae https://pagead2.googlesyndication.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://www.google.ae https://pagead2.googlesyndication.com https://www.googleadservices.com; frame-src https://www.googletagmanager.com https://td.doubleclick.net; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+
+# The live domain only: lift the noindex set on /* above.
+https://havenly.ae/*
+  ! X-Robots-Tag
 
 # Build output is content-hashed, so it can be cached permanently.
 /_next/static/*
