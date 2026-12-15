@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { blogPosts } from "@/lib/blog-posts";
+import { blogPosts, modifiedDate } from "@/lib/blog-posts";
 import { archivePages, archivePath } from "@/lib/archive-pagination";
 import { concepts, indexable, site } from "@/lib/site";
 import { serviceHref, services } from "@/lib/services";
@@ -53,6 +53,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...paths.map((path) => ({ url: new URL(path, site.url).href })),
-    ...blogPosts.map(({ slug, publishedAt }) => ({ url: new URL(`/blog/${slug}/`, site.url).href, lastModified: publishedAt })),
+    ...blogPosts.map((post) => ({
+      url: new URL(`/blog/${post.slug}/`, site.url).href,
+      lastModified: modifiedDate(post),
+    })),
   ];
 }

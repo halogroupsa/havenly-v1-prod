@@ -5241,3 +5241,25 @@ body.is-leaving .wa-fab {
     padding-top: 34px;
   }
 }
+
+/* Blog posts: bullet lists, the byline row and the related-guides block. */
+.prose ul {
+  color: var(--muted);
+  padding-left: 1.2em;
+  margin: 0 0 1em;
+}
+.prose li {
+  margin-bottom: 0.45em;
+}
+.prose .post-meta {
+  font-size: 14px;
+}
+.prose .related-guides {
+  border-top: 1px solid currentColor;
+  border-top-color: color-mix(in srgb, currentColor 15%, transparent);
+  margin-top: 40px;
+  padding-top: 8px;
+}
+.prose .related-guides h2 {
+  font-size: 20px;
+}

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BlogArchivePage, blogArchiveMetadata } from "@/components/blog-archive-page";
 import { archivePages, archivePageFromPath } from "@/lib/archive-pagination";
 import { PageHead } from "@/components/blocks";
-import { blogPosts } from "@/lib/blog-posts";
+import { BLOG_AUTHOR, blogPosts, modifiedDate, relatedPosts } from "@/lib/blog-posts";
 import { JsonLd, businessId, pageMetadata } from "@/lib/seo";
 import { serviceHref } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -40,6 +40,11 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const post = blogPosts.find((entry) => entry.slug === slug);
   if (!post) notFound();
   const path = `/blog/${post.slug}/`;
+  const modifiedAt = modifiedDate(post);
+  const dateLabel = (iso: string) => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso));
+  const words = post.sections.reduce((total, section) => total + [section.heading, ...section.paragraphs, ...("bullets" in section ? section.bullets : [])].join(" ").split(/\s+/).length, 0);
+  const minutes = Math.max(2, Math.round(words / 220));
+  const related = relatedPosts(post.slug);
   return (
     <main id="main">
       {site.url && <JsonLd data={{
@@ -48,9 +53,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         headline: post.title,
         description: post.description,
         datePublished: post.publishedAt,
+        dateModified: modifiedAt,
+        inLanguage: "en-AE",
+        wordCount: words,
         image: new URL(post.image, site.url).href,
         mainEntityOfPage: new URL(path, site.url).href,
-        author: { "@type": "Organization", name: site.name, url: new URL("/about/", site.url).href },
+        author: { "@type": "Person", name: BLOG_AUTHOR },
         publisher: { "@id": businessId() },
       }} />}
       <PageHead
@@ -63,16 +71,40 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       />
       <div className="container">
         <article className="prose">
-          <p>{site.name} · <time dateTime={post.publishedAt}>{new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(post.publishedAt))}</time></p>
-          {post.sections.map(({ heading, paragraphs }) => (
-            <section key={heading}>
-              <h2>{heading}</h2>
-              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <p className="post-meta">
+            By {BLOG_AUTHOR} · <time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time>
+            {modifiedAt !== post.publishedAt && <> · Updated <time dateTime={modifiedAt}>{dateLabel(modifiedAt)}</time></>}
+            {" "}· {minutes} min read
+          </p>
+          {post.sections.map((section) => (
+            <section key={section.heading}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {"bullets" in section && (
+                <ul>
+                  {section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
+              )}
             </section>
           ))}
           <p>{post.closingCopy} <Link href={"servicePath" in post ? post.servicePath : serviceHref(post.service)} className="text-link">{post.serviceLabel}</Link>{post.closingEnd}</p>
           {"relatedLink" in post && (
             <p>{post.relatedLink.intro} <a href={post.relatedLink.href} className="text-link">{post.relatedLink.label}</a>.</p>
+          )}
+          {"conceptLink" in post && (
+            <p>{post.conceptLink.intro} <Link href={post.conceptLink.href} className="text-link">{post.conceptLink.label}</Link>.</p>
+          )}
+          {related.length > 0 && (
+            <aside className="related-guides" aria-labelledby="related-guides-heading">
+              <h2 id="related-guides-heading">More guides from the studio</h2>
+              <ul>
+                {related.map((entry) => (
+                  <li key={entry.slug}>
+                    <Link href={`/blog/${entry.slug}/`} className="text-link">{entry.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           )}
         </article>
       </div>
